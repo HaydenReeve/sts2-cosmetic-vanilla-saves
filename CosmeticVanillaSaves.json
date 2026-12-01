@@ -1,0 +1,12 @@
+{
+  "id": "CosmeticVanillaSaves",
+  "name": "Cosmetic Vanilla Saves",
+  "author": "HaydenReeve",
+  "description": "Uses the vanilla save profile when every loaded mod has affects_gameplay set to false.",
+  "version": "1.0.0",
+  "min_game_version": "0.107.0",
+  "has_pck": false,
+  "has_dll": true,
+  "dependencies": [],
+  "affects_gameplay": false
+}

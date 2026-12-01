@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <Sts2GameDir>path/to/Slay the Spire 2</Sts2GameDir>
+  </PropertyGroup>
+</Project>
