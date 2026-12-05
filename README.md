@@ -1,46 +1,65 @@
 # Cosmetic Vanilla Saves
 
-Keep Slay the Spire 2 using your vanilla save profile and Steam Cloud sync when every loaded mod declares `affects_gameplay: false`.
+Play Slay the Spire 2 with cosmetic mods on your vanilla save profile.
 
-By default, Slay the Spire 2 isolates saves in a `modded` folder whenever any mod loads, even for visual or UI tweaks. CosmeticVanillaSaves keeps cosmetic and UI sessions on your vanilla profile and falls back to the `modded` folder when a gameplay-affecting mod is active.
+![Cosmetic mods only log using vanilla save profile and use profile1. One gameplay mod keeps modded/profile1.](assets/readme/hero.svg)
+
+Slay the Spire 2 switches to a separate `modded` save profile whenever any mod loads, even a mod that only changes the UI or the art. Cosmetic Vanilla Saves keeps the game on your vanilla profile while every loaded mod declares `affects_gameplay: false` in its manifest.
+
+Load one mod that declares `affects_gameplay: true`, and the game uses the `modded` profile as usual.
 
 ## Requirements
 
-- Slay the Spire 2 (with mod loading enabled)
-- .NET 9 SDK (to build from source)
-
-## How it works
-
-A Harmony prefix on `UserDataPathProvider.GetAccountDir` checks `ModManager.GetGameplayRelevantModNameList()` once `ModManager` finishes initialisation:
-
-1. **Cosmetic-only sessions:** When no loaded mod affects gameplay, the patch sets `UserDataPathProvider.IsRunningModded = false` and the `forceModState` parameter to `false`, so local saves and Steam Cloud sync read from and write to your vanilla profile.
-2. **Gameplay-modded sessions:** When any loaded mod sets `affects_gameplay` to `true`, the patch leaves `UserDataPathProvider.IsRunningModded` untouched so the game isolates saves in the `modded` folder.
-
-`ModManager.IsRunningModded()` stays untouched, so Sentry crash reporting remains disabled and `ModelIdSerializationCache` keeps the exact vanilla ID database hash for multiplayer handshakes.
+- Slay the Spire 2, installed for Windows, with mods turned on in the game
+- The .NET 9 SDK or later, to build the mod
 
 ## Build and install
 
-Copy `Directory.Build.user.props.example` to `Directory.Build.user.props` and set the `Sts2GameDir` property to your Slay the Spire 2 install directory, or set the `STS2_GAME_DIR` environment variable.
+Point the build at the Slay the Spire 2 install folder, the one that holds `data_sts2_windows_x86_64`.
+
+- Set the `STS2_GAME_DIR` environment variable to that folder.
+- Copy `Directory.Build.user.props.example` to `Directory.Build.user.props`, and set `Sts2GameDir` in it to that folder.
+
+Then build from the repository root.
 
 ```sh
 dotnet build CosmeticVanillaSaves.csproj -c Release
 ```
 
-The build copies `CosmeticVanillaSaves.dll` and `CosmeticVanillaSaves.json` to `<game-dir>/mods/CosmeticVanillaSaves`.
+The build copies `CosmeticVanillaSaves.dll` and `CosmeticVanillaSaves.json` into the game's `mods/CosmeticVanillaSaves` folder. When it can't find the game, the build stops with an error that names `STS2_GAME_DIR` and `Sts2GameDir`.
 
-## Verification
+## Check it works
 
-Launch Slay the Spire 2 through Steam with your cosmetic and UI mods enabled, then check `godot.log` in the Slay the Spire 2 user data directory:
+Launch the game through Steam with your mods enabled, then open `%APPDATA%\SlayTheSpire2\logs\godot.log`. The mod writes its decision once per launch.
 
-- `[CosmeticVanillaSaves] All loaded mods have affects_gameplay=false; using vanilla save profile.` confirms the patch activated.
-- `Profile-scoped data path initialized: user://steam/<steam-id>/profile1` confirms the vanilla profile is active.
+When no `[CosmeticVanillaSaves]` line appears, check that the game has mods turned on and that its `mods/CosmeticVanillaSaves` folder holds `CosmeticVanillaSaves.dll` and `CosmeticVanillaSaves.json`.
 
-If you enable a gameplay-affecting mod, the log lists the active gameplay mods and keeps the `modded` save profile.
+| Log line | Meaning |
+| --- | --- |
+| `[CosmeticVanillaSaves] Initialized Harmony patch for UserDataPathProvider.GetAccountDir.` | The mod loaded. |
+| `[CosmeticVanillaSaves] All loaded mods have affects_gameplay=false; using vanilla save profile.` | Every loaded mod is cosmetic, so the game uses your vanilla profile. |
+| `[CosmeticVanillaSaves] Gameplay-affecting mods active (<names>); keeping modded save profile.` | The named mods declare `affects_gameplay: true`, so the game keeps the `modded` profile. |
+| `Profile-scoped data path initialized: user://steam/<steam-id>/profile1` | The game's own line naming the profile folder in use. The number is the active profile slot. |
 
-## Versioning
+## How it works
 
-Releases are Git tags (`vX.Y.Z`), and `version` in `CosmeticVanillaSaves.json` records the current release.
+A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game method that picks the account folder that holds your profiles and saves.
+
+1. **Wait for mods.** The prefix does nothing until the game's `ModManager` finishes loading mods, and it skips any call that already picks a profile through its `forceModState` argument.
+2. **Read the flags.** The prefix asks `ModManager.GetGameplayRelevantModNameList()` for the loaded mods that declare `affects_gameplay: true`.
+3. **Pick the profile.** With no such mod, the prefix sets `forceModState` to `false` and clears `UserDataPathProvider.IsRunningModded`, so this call and every later call that leaves `forceModState` unset resolve to the vanilla profile. With one or more, it leaves the flag set and the game keeps the `modded` profile.
+
+## Limits
+
+- The mod trusts each mod's `affects_gameplay` flag. A mod that changes gameplay but declares `false` still runs on your vanilla profile.
+- The mod moves no saves, so progress made in the `modded` profile stays there.
+
+## Contributing
+
+The repository's leak guard blocks commits and pushes that hold personal or machine-specific data. Set it up once in each clone, as the [hooks README](.githooks/README.md) describes.
+
+Tag each release `vX.Y.Z`, and set `version` in `CosmeticVanillaSaves.json` to match the tag.
 
 ## Licence
 
-Licensed under GPL-3.0; see [LICENSE](LICENSE).
+The mod uses the `GPL-3.0` licence; see [LICENSE](LICENSE).
