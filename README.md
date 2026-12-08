@@ -2,7 +2,7 @@
 
 Play Slay the Spire 2 with cosmetic mods on your vanilla save profile.
 
-![Cosmetic mods only log using vanilla save profile and use profile1. One gameplay mod keeps modded/profile1.](assets/readme/hero.svg)
+![With only cosmetic mods loaded, the game uses the vanilla profile1. With one gameplay mod loaded, it keeps modded/profile1.](assets/readme/hero.svg)
 
 Slay the Spire 2 switches to a separate `modded` save profile whenever any mod loads, even a mod that only changes the UI or the art. Cosmetic Vanilla Saves keeps the game on your vanilla profile while every loaded mod declares `affects_gameplay: false` in its manifest.
 
@@ -15,7 +15,7 @@ Load one mod that declares `affects_gameplay: true`, and the game uses the `modd
 
 ## Build and install
 
-Point the build at the Slay the Spire 2 install folder, the one that holds `data_sts2_windows_x86_64`.
+Point the build at the Slay the Spire 2 install folder, the one that holds `data_sts2_windows_x86_64`, in one of two ways.
 
 - Set the `STS2_GAME_DIR` environment variable to that folder.
 - Copy `Directory.Build.user.props.example` to `Directory.Build.user.props`, and set `Sts2GameDir` in it to that folder.
