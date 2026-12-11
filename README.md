@@ -23,7 +23,7 @@ Point the build at the Slay the Spire 2 install folder, the one that holds `data
 Then build from the repository root.
 
 ```sh
-dotnet build CosmeticVanillaSaves.csproj -c Release
+dotnet build -c Release
 ```
 
 The build copies `CosmeticVanillaSaves.dll` and `CosmeticVanillaSaves.json` into the game's `mods/CosmeticVanillaSaves` folder. When it can't find the game, the build stops with an error that names `STS2_GAME_DIR` and `Sts2GameDir`.
@@ -53,6 +53,15 @@ A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game meth
 
 - The mod trusts each mod's `affects_gameplay` flag. A mod that changes gameplay but declares `false` still runs on your vanilla profile.
 - The mod moves no saves, so progress made in the `modded` profile stays there.
+
+## Layout
+
+- `src/CosmeticVanillaSaves/` holds the mod's project, source, and manifest.
+- `assets/readme/` holds the README art.
+- `.githooks/` holds the leak guard's git hooks.
+- `artifacts/` receives the build output and stays out of git.
+
+Slay the Spire 2 loads the mod from its own `mods/` folder, so the game requires no file at a fixed path in this repository.
 
 ## Contributing
 
