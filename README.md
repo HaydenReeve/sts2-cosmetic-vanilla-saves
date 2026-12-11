@@ -1,12 +1,16 @@
 # Cosmetic Vanilla Saves
 
-Play Slay the Spire 2 with cosmetic mods on your vanilla save profile.
+<p align="center">
+  <img src="assets/readme/hero.webp" width="100%" alt="The Ironclad in a tower of relic hats beside two doors: Light Door for cosmetic mods only, Dark Door for any gameplay mod.">
+</p>
 
-![With only cosmetic mods loaded, the game uses the vanilla profile1. With one gameplay mod loaded, it keeps modded/profile1.](assets/readme/hero.svg)
+Play Slay the Spire 2 with cosmetic mods on your vanilla save profile.
 
 Slay the Spire 2 switches to a separate `modded` save profile whenever any mod loads, even a mod that only changes the UI or the art. Cosmetic Vanilla Saves keeps the game on your vanilla profile while every loaded mod declares `affects_gameplay: false` in its manifest.
 
 Load one mod that declares `affects_gameplay: true`, and the game uses the `modded` profile as usual.
+
+![With only cosmetic mods loaded, the game uses the vanilla profile1. With one gameplay mod loaded, it keeps modded/profile1.](assets/readme/profile-choice.svg)
 
 ## Requirements
 
@@ -27,6 +31,8 @@ dotnet build -c Release
 ```
 
 The build copies `CosmeticVanillaSaves.dll` and `CosmeticVanillaSaves.json` into the game's `mods/CosmeticVanillaSaves` folder. When it can't find the game, the build stops with an error that names `STS2_GAME_DIR` and `Sts2GameDir`.
+
+A Release build also assembles the Steam Workshop upload in `artifacts/workshop/`. It stops with an error when an image in `assets/workshop/` is 1 MB or larger, because Steam refuses those.
 
 ## Check it works
 
@@ -58,6 +64,7 @@ A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game meth
 
 - `src/CosmeticVanillaSaves/` holds the mod's project, source, and manifest.
 - `assets/readme/` holds the README art.
+- `assets/workshop/` holds the Steam Workshop image, gallery previews, and upload settings.
 - `.githooks/` holds the leak guard's git hooks.
 - `artifacts/` receives the build output and stays out of git.
 
@@ -72,3 +79,5 @@ Tag each release `vX.Y.Z`, and set `version` in `CosmeticVanillaSaves.json` to m
 ## Licence
 
 The mod uses the `GPL-3.0` licence; see [LICENSE](LICENSE).
+
+Cosmetic Vanilla Saves is an unofficial fan mod. Mega Crit doesn't endorse or support it. Mega Crit owns the game art in `assets/readme/hero.webp` and in the images under `assets/workshop/`. The `GPL-3.0` licence doesn't cover that art.
