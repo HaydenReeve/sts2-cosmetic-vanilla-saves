@@ -90,7 +90,7 @@ The repository's leak guard blocks commits and pushes that hold personal or mach
 ./scripts/Publish-Workshop.ps1 -Tag vX.Y.Z
 ```
 
-The script refuses a package with no Workshop item ID, so a release can't create a second Workshop item. The first release creates the item instead: run the script with `-FirstUpload`, which uploads the item as private and writes its ID to `assets/workshop/mod_id.txt`, then commit that file before the next release.
+The script refuses to upload without a Workshop item ID, taken from the package or from `assets/workshop/mod_id.txt`, so a release can't create a second Workshop item. The first release creates the item instead: run the script with `-FirstUpload`, which uploads the item as private and writes its ID to `assets/workshop/mod_id.txt`, then commit that file before the next release. Make the item public on its Steam page; later uploads leave its visibility as you set it.
 
 For a dry run, start the release workflow by hand from the Actions tab. It builds both packages and attaches them to the workflow run. It leaves tags and releases alone.
 

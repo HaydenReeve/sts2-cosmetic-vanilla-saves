@@ -95,7 +95,11 @@ if ($FirstUpload -and (Test-Path $modId)) {
     throw "The $Tag package already has a Workshop item ID. Upload without -FirstUpload."
 }
 if (-not $FirstUpload -and -not (Test-Path $modId)) {
-    throw "The $Tag package has no mod_id.txt, so the upload would create a second Workshop item. Pass -FirstUpload only for the very first upload."
+    # A release cut before the ID was committed: take the ID from the clone.
+    if (-not (Test-Path $committedModId)) {
+        throw "Neither the $Tag package nor assets/workshop/mod_id.txt has a Workshop item ID, so the upload would create a second Workshop item. Pass -FirstUpload only for the very first upload."
+    }
+    Copy-Item $committedModId $modId
 }
 
 if ($FirstUpload) {
@@ -114,9 +118,15 @@ if ($PrepareOnly) {
 # Steam reads steam_appid.txt from the working folder, so run the uploader from its own folder.
 Push-Location $UploaderDir
 try {
-    & $uploader upload -w $workspace
+    $uploadOutput = ''
+    & $uploader upload -w $workspace | Tee-Object -Variable uploadOutput
     if ($LASTEXITCODE) {
-        throw "The upload failed. Before any retry, read mod-uploader.log in ${UploaderDir}: if it names a Workshop item ID, write that ID to assets/workshop/mod_id.txt so the retry updates that item."
+        # The uploader creates the item before it uploads, and names the item ID in its output.
+        if ($FirstUpload -and ("$uploadOutput" -match 'with item ID (\d+)')) {
+            Set-Content $committedModId $Matches[1]
+            throw "The upload failed after creating Workshop item $($Matches[1]). Wrote its ID to assets/workshop/mod_id.txt; rerun without -FirstUpload."
+        }
+        throw "The upload failed. Before any retry, check My Workshop Files on Steam for a new item, and write its ID to assets/workshop/mod_id.txt if there is one."
     }
 
     if ($FirstUpload) {
@@ -124,13 +134,8 @@ try {
         Write-Output 'Wrote assets/workshop/mod_id.txt. Commit it so later releases update the same Workshop item.'
     }
 
-    # The status command exits 0 for approved, 2 for waiting, 3 for not approved, and 4 for not seen yet.
+    # Prints the review state, and the broken rule when MegaCrit doesn't approve the upload.
     & $uploader status -w $workspace
-    switch ($LASTEXITCODE) {
-        { $_ -in 0, 2, 4 } { }
-        3 { Write-Warning "MegaCrit didn't approve the $Tag upload; the status output names the rule." }
-        default { Write-Warning "The status check failed; run '$uploader status -w $workspace' again later." }
-    }
 }
 finally {
     Pop-Location
