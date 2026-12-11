@@ -33,7 +33,7 @@
   <PropertyGroup>
     <WorkshopSourceDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..\..\assets\workshop'))</WorkshopSourceDir>
     <WorkshopUploadDir>$(ArtifactsPath)\workshop</WorkshopUploadDir>
-    <WorkshopImageMaxBytes>1048576</WorkshopImageMaxBytes>
+    <WorkshopImageMaxBytes>1000000</WorkshopImageMaxBytes>
   </PropertyGroup>
 
   <UsingTask TaskName="CheckWorkshopImageSizes" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
