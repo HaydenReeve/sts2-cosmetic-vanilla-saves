@@ -29,4 +29,40 @@
     <MakeDir Directories="$(Sts2ModDeployDir)" />
     <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)\CosmeticVanillaSaves.json" DestinationFolder="$(Sts2ModDeployDir)" SkipUnchangedFiles="true" />
   </Target>
+
+  <PropertyGroup>
+    <WorkshopSourceDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..\..\assets\workshop'))</WorkshopSourceDir>
+    <WorkshopUploadDir>$(ArtifactsPath)\workshop</WorkshopUploadDir>
+    <WorkshopImageMaxBytes>1048576</WorkshopImageMaxBytes>
+  </PropertyGroup>
+
+  <UsingTask TaskName="CheckWorkshopImageSizes" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Images ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <MaxBytes ParameterType="System.Int64" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        foreach (var image in Images)
+        {
+            long length = new System.IO.FileInfo(image.ItemSpec).Length;
+            if (length >= MaxBytes)
+            {
+                Log.LogError("Steam Workshop image {0} is {1} bytes; Steam accepts images under {2} bytes.", image.ItemSpec, length, MaxBytes);
+            }
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="PackageWorkshop" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <ItemGroup>
+      <WorkshopPreview Include="$(WorkshopSourceDir)previews\*" />
+    </ItemGroup>
+    <CheckWorkshopImageSizes Images="$(WorkshopSourceDir)image.png;@(WorkshopPreview)" MaxBytes="$(WorkshopImageMaxBytes)" />
+    <RemoveDir Directories="$(WorkshopUploadDir)" />
+    <Copy SourceFiles="$(WorkshopSourceDir)workshop.json;$(WorkshopSourceDir)image.png" DestinationFolder="$(WorkshopUploadDir)" />
+    <Copy SourceFiles="@(WorkshopPreview)" DestinationFolder="$(WorkshopUploadDir)\previews" />
+    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)\CosmeticVanillaSaves.json" DestinationFolder="$(WorkshopUploadDir)\content" />
+  </Target>
 </Project>
