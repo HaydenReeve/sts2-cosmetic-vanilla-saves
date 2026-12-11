@@ -82,7 +82,7 @@ The repository's leak guard blocks commits and pushes that hold personal or mach
 
 1. Set `version` in `src/CosmeticVanillaSaves/CosmeticVanillaSaves.json` to the release version in a pull request, and squash-merge it.
 2. Tag that commit `vX.Y.Z` and push the tag. The release workflow checks the manifest version against the tag, builds the mod, and creates a draft GitHub release with two packages: the mod files and the Steam Workshop upload.
-3. Review the draft's notes. They list the squash-merged pull requests since the previous tag, and the Workshop upload uses the same list as its Steam change note.
+3. Review the draft's notes. They list the squash-merged pull requests since the previous tag. The Workshop upload already holds the same list as its Steam change note, so an edit to the draft changes only the GitHub release.
 4. Publish the release.
 5. With Steam running, upload the release to the Workshop from PowerShell 7. Set `STS2_MOD_UPLOADER_DIR` to the folder that holds MegaCrit's `ModUploader.exe` first.
 
@@ -90,7 +90,7 @@ The repository's leak guard blocks commits and pushes that hold personal or mach
 ./scripts/Publish-Workshop.ps1 -Tag vX.Y.Z
 ```
 
-The script refuses a package with no Workshop item ID, so a release can't create a second Workshop item.
+The script refuses a package with no Workshop item ID, so a release can't create a second Workshop item. The first release creates the item instead: run the script with `-FirstUpload`, which uploads the item as private and writes its ID to `assets/workshop/mod_id.txt`, then commit that file before the next release.
 
 For a dry run, start the release workflow by hand from the Actions tab. It builds both packages and attaches them to the workflow run. It leaves tags and releases alone.
 
