@@ -60,8 +60,10 @@
       <WorkshopPreview Include="$(WorkshopSourceDir)previews\*" />
     </ItemGroup>
     <CheckWorkshopImageSizes Images="$(WorkshopSourceDir)image.png;@(WorkshopPreview)" MaxBytes="$(WorkshopImageMaxBytes)" />
-    <RemoveDir Directories="$(WorkshopUploadDir)" />
+    <!-- Keep mod_id.txt and uploaded_content.txt, which the uploader writes beside workshop.json. -->
+    <RemoveDir Directories="$(WorkshopUploadDir)\content;$(WorkshopUploadDir)\previews" />
     <Copy SourceFiles="$(WorkshopSourceDir)workshop.json;$(WorkshopSourceDir)image.png" DestinationFolder="$(WorkshopUploadDir)" />
+    <Copy SourceFiles="$(WorkshopSourceDir)mod_id.txt" DestinationFolder="$(WorkshopUploadDir)" Condition="Exists('$(WorkshopSourceDir)mod_id.txt')" />
     <Copy SourceFiles="@(WorkshopPreview)" DestinationFolder="$(WorkshopUploadDir)\previews" />
     <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)\CosmeticVanillaSaves.json" DestinationFolder="$(WorkshopUploadDir)\content" />
   </Target>
