@@ -17,9 +17,11 @@ Load one mod that declares `affects_gameplay: true`, and the game uses the `modd
 - Slay the Spire 2, installed for Windows, with mods turned on in the game
 - The .NET 9 SDK or later, to build the mod
 
+The build compiles against the `lamali.StS2.RefLib` reference assemblies from NuGet, so it needs no game install to compile.
+
 ## Build and install
 
-Point the build at the Slay the Spire 2 install folder, the one that holds `data_sts2_windows_x86_64`, in one of two ways.
+To install the mod as you build it, point the build at the Slay the Spire 2 install folder, the one that holds `data_sts2_windows_x86_64`, in one of two ways.
 
 - Set the `STS2_GAME_DIR` environment variable to that folder.
 - Copy `Directory.Build.user.props.example` to `Directory.Build.user.props`, and set `Sts2GameDir` in it to that folder.
@@ -30,7 +32,7 @@ Then build from the repository root.
 dotnet build -c Release
 ```
 
-The build copies `CosmeticVanillaSaves.dll` and `CosmeticVanillaSaves.json` into the game's `mods/CosmeticVanillaSaves` folder. When it can't find the game, the build stops with an error that names `STS2_GAME_DIR` and `Sts2GameDir`.
+With the game folder set, the build copies `CosmeticVanillaSaves.dll` and `CosmeticVanillaSaves.json` into the game's `mods/CosmeticVanillaSaves` folder. Without it, or when that folder doesn't exist, the build skips that copy.
 
 A Release build also assembles the Steam Workshop upload in `artifacts/workshop/`, the workspace that MegaCrit's [mod uploader](https://github.com/megacrit/sts2-mod-uploader) reads. It stops with an error when an image in `assets/workshop/` is 1 MB or larger, because Steam refuses those.
 
