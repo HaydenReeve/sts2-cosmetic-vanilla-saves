@@ -84,7 +84,7 @@ The repository's leak guard blocks commits and pushes that hold personal or mach
 2. Tag that commit `vX.Y.Z` and push the tag. The release workflow checks the manifest version against the tag, builds the mod, and creates a draft GitHub release with two packages: the mod files and the Steam Workshop upload.
 3. Review the draft's notes. They list the squash-merged pull requests since the previous tag, and the Workshop upload uses the same list as its Steam change note.
 4. Publish the release.
-5. With Steam running, upload the release to the Workshop. Set `STS2_MOD_UPLOADER_DIR` to the folder that holds MegaCrit's `ModUploader.exe` first.
+5. With Steam running, upload the release to the Workshop from PowerShell 7. Set `STS2_MOD_UPLOADER_DIR` to the folder that holds MegaCrit's `ModUploader.exe` first.
 
 ```powershell
 ./scripts/Publish-Workshop.ps1 -Tag vX.Y.Z

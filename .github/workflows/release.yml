@@ -6,9 +6,6 @@ on:
       - 'v*'
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   release:
     name: Build and release
@@ -39,26 +36,19 @@ jobs:
               exit 1
             fi
             label="$GITHUB_REF_NAME"
-            previous="$(git describe --tags --abbrev=0 --match 'v*' "$GITHUB_SHA^" 2>/dev/null || true)"
           else
             label="dev-${GITHUB_SHA::7}"
-            previous="$(git describe --tags --abbrev=0 --match 'v*' "$GITHUB_SHA" 2>/dev/null || true)"
           fi
           echo "label=$label" >> "$GITHUB_OUTPUT"
-          echo "previous=$previous" >> "$GITHUB_OUTPUT"
-
-      - name: Restore
-        run: dotnet restore --locked-mode
 
       - name: Build
-        run: dotnet build -c Release --no-restore
+        run: dotnet build -c Release -p:RestoreLockedMode=true
 
       - name: Write the release notes
-        env:
-          PREVIOUS: ${{ steps.release.outputs.previous }}
         run: |
-          if [ -n "$PREVIOUS" ]; then
-            git log --first-parent --format='- %s' "$PREVIOUS..$GITHUB_SHA" > notes.md
+          previous="$(git describe --tags --abbrev=0 --match 'v*' "$GITHUB_SHA^" 2>/dev/null || true)"
+          if [ -n "$previous" ]; then
+            git log --first-parent --format='- %s' "$previous..$GITHUB_SHA" > notes.md
           fi
           if [ ! -s notes.md ]; then
             echo 'First release.' > notes.md
@@ -76,7 +66,6 @@ jobs:
           (cd artifacts/workshop && zip -r "$GITHUB_WORKSPACE/dist/CosmeticVanillaSaves-$LABEL-workshop.zip" .)
           cp artifacts/workshop/content/* package/CosmeticVanillaSaves/
           (cd package && zip -r "$GITHUB_WORKSPACE/dist/CosmeticVanillaSaves-$LABEL.zip" CosmeticVanillaSaves)
-          ls -l dist
 
       - name: Keep the dry-run packages
         if: github.event_name == 'workflow_dispatch'
