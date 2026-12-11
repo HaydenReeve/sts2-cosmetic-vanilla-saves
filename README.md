@@ -55,7 +55,7 @@ A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game meth
 
 1. **Wait for mods.** The prefix does nothing until the game's `ModManager` finishes loading mods, and it skips any call that already picks a profile through its `forceModState` argument.
 2. **Read the flags.** The prefix asks `ModManager.GetGameplayRelevantModNameList()` for the loaded mods that declare `affects_gameplay: true`.
-3. **Pick the profile.** With no such mod, the prefix sets `forceModState` to `false` and clears `UserDataPathProvider.IsRunningModded`, so this call and every later call that leaves `forceModState` unset resolve to the vanilla profile. With one or more, it leaves the flag set and the game keeps the `modded` profile.
+3. **Pick the profile.** With no such mod, the prefix sets `forceModState` to `false` and clears `UserDataPathProvider.IsRunningModded`. This call and every later call that leaves `forceModState` unset then resolve to the vanilla profile. With one or more such mods, the prefix leaves the flag set and the game keeps the `modded` profile.
 
 ## Limits
 
@@ -84,13 +84,13 @@ The repository's leak guard blocks commits and pushes that hold personal or mach
 2. Tag that commit `vX.Y.Z` and push the tag. The release workflow checks the manifest version against the tag, builds the mod, and creates a draft GitHub release with two packages: the mod files and the Steam Workshop upload.
 3. Review the draft's notes. They list the squash-merged pull requests since the previous tag. The Workshop upload already holds the same list as its Steam change note, so an edit to the draft changes only the GitHub release.
 4. Publish the release.
-5. With Steam running, upload the release to the Workshop from PowerShell 7. Set `STS2_MOD_UPLOADER_DIR` to the folder that holds MegaCrit's `ModUploader.exe` first.
+5. With Steam running, set `STS2_MOD_UPLOADER_DIR` to the folder that holds MegaCrit's `ModUploader.exe`, then upload the release to the Workshop from PowerShell 7.
 
 ```powershell
 ./scripts/Publish-Workshop.ps1 -Tag vX.Y.Z
 ```
 
-The script refuses to upload without a Workshop item ID, taken from the package or from `assets/workshop/mod_id.txt`, so a release can't create a second Workshop item. The first release creates the item instead: run the script with `-FirstUpload`, which uploads the item as private and writes its ID to `assets/workshop/mod_id.txt`, then commit that file before the next release. Make the item public on its Steam page; later uploads leave its visibility as you set it.
+The script refuses to upload without a Workshop item ID, taken from the package or from `assets/workshop/mod_id.txt`, so a release can't create a second Workshop item. The first release creates the item. Run the script with `-FirstUpload`, which uploads the item as private and writes its ID to `assets/workshop/mod_id.txt`, and commit that file before the next release. Make the item public on its Steam page. Later uploads leave its visibility as you set it.
 
 For a dry run, start the release workflow by hand from the Actions tab. It builds both packages and attaches them to the workflow run. It leaves tags and releases alone.
 
