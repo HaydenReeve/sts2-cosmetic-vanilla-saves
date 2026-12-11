@@ -68,6 +68,8 @@ A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game meth
 - `assets/readme/` holds the README art.
 - `assets/workshop/` holds the Steam Workshop image, gallery previews, and upload settings.
 - `.githooks/` holds the leak guard's git hooks.
+- `.github/workflows/` holds the release workflow.
+- `scripts/` holds the Steam Workshop upload script.
 - `artifacts/` receives the build output and stays out of git.
 
 Slay the Spire 2 loads the mod from its own `mods/` folder, so the game requires no file at a fixed path in this repository.
@@ -76,7 +78,21 @@ Slay the Spire 2 loads the mod from its own `mods/` folder, so the game requires
 
 The repository's leak guard blocks commits and pushes that hold personal or machine-specific data. Set it up once in each clone, as the [hooks README](.githooks/README.md) describes.
 
-Tag each release `vX.Y.Z`, and set `version` in `CosmeticVanillaSaves.json` to match the tag.
+## Releasing
+
+1. Set `version` in `src/CosmeticVanillaSaves/CosmeticVanillaSaves.json` to the release version in a pull request, and squash-merge it.
+2. Tag that commit `vX.Y.Z` and push the tag. The release workflow checks the manifest version against the tag, builds the mod, and creates a draft GitHub release with two packages: the mod files and the Steam Workshop upload.
+3. Review the draft's notes. They list the squash-merged pull requests since the previous tag, and the Workshop upload uses the same list as its Steam change note.
+4. Publish the release.
+5. With Steam running, upload the release to the Workshop from PowerShell 7. Set `STS2_MOD_UPLOADER_DIR` to the folder that holds MegaCrit's `ModUploader.exe` first.
+
+```powershell
+./scripts/Publish-Workshop.ps1 -Tag vX.Y.Z
+```
+
+The script refuses a package with no Workshop item ID, so a release can't create a second Workshop item.
+
+For a dry run, start the release workflow by hand from the Actions tab. It builds both packages and attaches them to the workflow run. It leaves tags and releases alone.
 
 ## Licence
 
