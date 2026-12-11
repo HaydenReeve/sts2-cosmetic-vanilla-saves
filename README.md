@@ -32,7 +32,7 @@ dotnet build -c Release
 
 The build copies `CosmeticVanillaSaves.dll` and `CosmeticVanillaSaves.json` into the game's `mods/CosmeticVanillaSaves` folder. When it can't find the game, the build stops with an error that names `STS2_GAME_DIR` and `Sts2GameDir`.
 
-A Release build also assembles the Steam Workshop upload in `artifacts/workshop/`. It stops with an error when an image in `assets/workshop/` is 1 MB or larger, because Steam refuses those.
+A Release build also assembles the Steam Workshop upload in `artifacts/workshop/`, the workspace that MegaCrit's [mod uploader](https://github.com/megacrit/sts2-mod-uploader) reads. It stops with an error when an image in `assets/workshop/` is 1 MB or larger, because Steam refuses those.
 
 ## Check it works
 
