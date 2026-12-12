@@ -1,6 +1,6 @@
 {
   "title": "Cosmetic Vanilla Saves",
-  "description": "[h1]Play cosmetic mods on your vanilla save[/h1]\nCosmetic Vanilla Saves keeps you on your vanilla profile when every mod you load is cosmetic.\n\nSlay the Spire 2 moves you to a modded profile whenever any mod loads, even one that only changes the art. This mod checks each loaded mod's affects_gameplay setting:\n[list]\n[*][b]Every mod sets it to false:[/b] the game uses your vanilla profile.\n[*][b]Any mod sets it to true:[/b] the game uses the modded profile as usual.\n[/list]\n\nThe mod trusts each mod's setting and moves no saves between profiles. The source is on [url=https://github.com/HaydenReeve/sts2-cosmetic-vanilla-saves]GitHub[/url] under the GPL-3.0 licence.",
+  "description": "[h1]Play cosmetic mods on your vanilla save[/h1]\nCosmetic Vanilla Saves keeps you on your vanilla profile when every mod you load is cosmetic.\n\nSlay the Spire 2 moves you to a modded profile whenever any mod loads, even one that only changes the art. This mod checks each loaded mod's affects_gameplay setting:\n[list]\n[*][b]Every mod sets it to false:[/b] the game uses your vanilla profile.\n[*][b]Any mod sets it to true:[/b] the game uses the modded profile as usual.\n[/list]\n\nThe mod trusts each mod's setting and moves no saves between profiles. The source is on [url=https://github.com/HaydenReeve/sts2-cosmetic-vanilla-saves]GitHub[/url] under the GPL-3.0 licence.\n\n[img]https://i.imgur.com/kn4gXUT.gif[/img]",
   "visibility": null,
   "changeNote": "First release.",
   "tags": null,
