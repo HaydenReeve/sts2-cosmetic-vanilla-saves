@@ -71,6 +71,7 @@ A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game meth
 - `.githooks/` holds the leak guard's git hooks.
 - `.github/workflows/` holds the code quality and release workflows.
 - `.github/scripts/` holds the script that writes the code quality comment.
+- `.github/pull_request_template.md` holds the outline for new pull requests.
 - `scripts/` holds the Steam Workshop upload script.
 - `artifacts/` receives the build output and stays out of git.
 
