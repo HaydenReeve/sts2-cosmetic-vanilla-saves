@@ -1,0 +1,105 @@
+name: Code quality
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pull-requests: write
+
+## A newer push to a pull request cancels the older run. The newest run then writes the comment.
+concurrency:
+  group: code-quality-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+env:
+  ## The solution to check, at the repository root.
+  SOLUTION: CosmeticVanillaSaves.sln
+
+jobs:
+  code_quality:
+    name: Code quality
+    ## Stays off while the repository is private.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      ## The first version is the project's own. The JetBrains tools run on the .NET 10 runtime.
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            9.0.x
+            10.0.x
+
+      ## Restores the counts that the base commit's run on main saved. The comment compares with them to show improvement.
+      - name: Restore the base counts
+        if: github.event_name == 'pull_request'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/counts
+          key: code-quality-counts-${{ github.event.pull_request.base.sha }}
+
+      - name: Restore tools
+        run: dotnet tool restore
+
+      - name: Restore
+        run: dotnet restore "$SOLUTION" --locked-mode
+
+      ## A failed check doesn't stop the job, because the Report step decides the result. A failed build skips the
+      ## inspection and the cleanup. The quiet log records only warnings and errors.
+      - name: Build
+        id: build
+        continue-on-error: true
+        run: dotnet build "$SOLUTION" --no-restore "-flp:LogFile=$RUNNER_TEMP/build.log;Verbosity=quiet"
+
+      ## The inspection report goes outside the checkout. The cleanup check then sees only source changes.
+      ## The disabled settings layers keep a machine's global ReSharper settings out of the result.
+      - name: Inspect
+        id: inspect
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: dotnet jb inspectcode "$SOLUTION" --no-build --severity=WARNING --output="$RUNNER_TEMP/inspection.sarif" --disable-settings-layers="GlobalAll;GlobalPerProduct" --verbosity=WARN
+
+      - name: Clean up
+        id: cleanup
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: |
+          dotnet jb cleanupcode "$SOLUTION" --no-build --profile="Custom: Full Cleanup" --disable-settings-layers="GlobalAll;GlobalPerProduct" --verbosity=WARN
+          git -c core.quotePath=false diff --numstat > "$RUNNER_TEMP/cleanup.txt"
+          git diff
+
+      ## Fails the job on any finding, and on any check that did not finish. It runs after a failed restore too, so the
+      ## comment never shows an older result.
+      - name: Report
+        if: ${{ !cancelled() }}
+        env:
+          BUILD: ${{ steps.build.outcome }}
+          INSPECT: ${{ steps.inspect.outcome }}
+          CLEANUP: ${{ steps.cleanup.outcome }}
+        run: python3 .github/scripts/code_quality.py
+
+      - name: Save the counts
+        if: ${{ !cancelled() && github.event_name == 'push' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/counts
+          key: code-quality-counts-${{ github.sha }}
+
+      ## GitHub gives a pull request from a fork a read-only token. Its report appears only in the job summary.
+      - name: Comment
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+        continue-on-error: true
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
+        with:
+          header: code-quality
+          path: ${{ runner.temp }}/quality.md
