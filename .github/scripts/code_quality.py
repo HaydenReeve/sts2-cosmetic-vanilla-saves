@@ -101,6 +101,13 @@ def parse_inspection(sarif: dict, root: str) -> list[Finding]:
     return sorted(findings, key=lambda finding: (finding.path, finding.line))
 
 
+def without_repeats(inspection: list[Finding], compiler: list[Finding]) -> list[Finding]:
+    """Drops each inspection finding that repeats a compiler warning, such as `CSharpWarnings::CS1030`."""
+    known = {(finding.path, finding.line, finding.rule) for finding in compiler}
+    return [finding for finding in inspection
+            if (finding.path, finding.line, finding.rule.removeprefix("CSharpWarnings::")) not in known]
+
+
 def parse_cleanup(numstat: str) -> dict[str, int]:
     """Reads `git diff --numstat`. A changed line counts once, though git lists it as one added and one removed."""
     files = {}
@@ -233,8 +240,8 @@ def read_report(temp: Path, root: str, outcomes: dict[str, str]) -> Report:
     if outcomes["BUILD"] == "failure" and not any(finding.error for finding in compiler or []):
         compiler = None
     if outcomes["INSPECT"] == "success":
-        inspection = attempt(lambda: parse_inspection(
-            json.loads((temp / "inspection.sarif").read_text(encoding="utf-8-sig")), root))
+        inspection = attempt(lambda: without_repeats(parse_inspection(
+            json.loads((temp / "inspection.sarif").read_text(encoding="utf-8-sig")), root), compiler or []))
     if outcomes["CLEANUP"] == "success":
         cleanup = attempt(lambda: parse_cleanup((temp / "cleanup.txt").read_text(encoding="utf-8")))
     return Report(compiler, inspection, cleanup)
