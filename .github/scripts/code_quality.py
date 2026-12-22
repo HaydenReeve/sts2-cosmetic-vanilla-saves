@@ -1,4 +1,4 @@
-"""Reports the Code quality workflow's three checks as one pull request comment, and fails on any finding or unfinished check.
+"""Reports the Code quality checks as one pull request comment, and fails on any finding or unfinished check.
 
 Reads `build.log`, `inspection.sarif`, and `cleanup.txt` from the runner's temporary folder. Writes `quality.md` for
 the comment, the same report to the job summary, and `counts/counts.json` for later pull requests to compare with.
