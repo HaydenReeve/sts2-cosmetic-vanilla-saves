@@ -69,16 +69,16 @@ A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game meth
 - `assets/workshop/` holds the Steam Workshop image, gallery previews, and upload settings.
 - `.config/` holds the local .NET tool manifest.
 - `.githooks/` holds the leak guard's git hooks.
-- `.github/workflows/` holds the lint and release workflows.
-- `.github/scripts/` holds the script that writes the lint comment.
+- `.github/workflows/` holds the code quality and release workflows.
+- `.github/scripts/` holds the script that writes the code quality comment.
 - `scripts/` holds the Steam Workshop upload script.
 - `artifacts/` receives the build output and stays out of git.
 
 Slay the Spire 2 loads the mod from its own `mods/` folder, so the game requires no file at a fixed path in this repository.
 
-## Linting
+## Code quality
 
-The lint workflow runs these checks on every pull request and posts the result as a comment. Any finding fails the check. To run them locally, install the .NET 9 SDK for the build and the .NET 10 SDK for the JetBrains tools.
+The code quality workflow runs these checks on every pull request and posts the result as a comment. Any finding fails the check. To run them locally, install the .NET 9 SDK for the build and the .NET 10 SDK for the JetBrains tools.
 
 1. `dotnet tool restore`
 2. `dotnet build -warnaserror` must succeed.

@@ -1,4 +1,4 @@
-name: Lint
+name: Code quality
 
 on:
   pull_request:
@@ -12,7 +12,7 @@ permissions:
 
 ## A newer push to a pull request cancels the older run. The newest run then writes the comment.
 concurrency:
-  group: lint-${{ github.event.pull_request.number || github.sha }}
+  group: code-quality-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 env:
@@ -20,8 +20,8 @@ env:
   SOLUTION: CosmeticVanillaSaves.sln
 
 jobs:
-  lint:
-    name: Lint
+  code_quality:
+    name: Code quality
     ## Stays off while the repository is private.
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
@@ -46,7 +46,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/counts
-          key: lint-counts-${{ github.event.pull_request.base.sha }}
+          key: code-quality-counts-${{ github.event.pull_request.base.sha }}
 
       - name: Restore tools
         run: dotnet tool restore
@@ -93,7 +93,7 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/counts
-          key: lint-counts-${{ github.sha }}
+          key: code-quality-counts-${{ github.sha }}
 
       ## GitHub gives a pull request from a fork a read-only token. Its report appears only in the job summary.
       - name: Comment
