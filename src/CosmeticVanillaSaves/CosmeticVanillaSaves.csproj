@@ -5,6 +5,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>CosmeticVanillaSaves</AssemblyName>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Sts2GameDir Condition="'$(Sts2GameDir)' == ''">$(STS2_GAME_DIR)</Sts2GameDir>
     <Sts2ModDeployDir>$(Sts2GameDir)\mods\CosmeticVanillaSaves</Sts2ModDeployDir>
   </PropertyGroup>
