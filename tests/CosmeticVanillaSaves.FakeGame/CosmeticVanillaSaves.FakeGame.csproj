@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <!-- The name and version that the mod's reference to the game asks for. -->
     <AssemblyName>sts2</AssemblyName>
     <AssemblyVersion>0.1.0.0</AssemblyVersion>
