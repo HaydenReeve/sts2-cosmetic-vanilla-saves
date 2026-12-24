@@ -1,0 +1,9 @@
+name: Code quality
+description: Runs the shared check on this repository's solution. The version appears only here.
+
+runs:
+  using: composite
+  steps:
+    - uses: HaydenReeve/.github/actions/code-quality@v0.3.2
+      with:
+        solution: CosmeticVanillaSaves.sln
