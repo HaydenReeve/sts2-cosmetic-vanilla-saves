@@ -69,7 +69,8 @@ A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game meth
 - `assets/workshop/` holds the Steam Workshop image, gallery previews, and upload settings.
 - `.config/` holds the local .NET tool manifest.
 - `.githooks/` holds the leak guard's git hooks.
-- `.github/workflows/` holds the code quality and release workflows.
+- `.github/workflows/` holds the code quality, leak guard, release, and Dependabot merge workflows.
+- `.github/actions/` holds the version of the shared leak guard check, and `.github/dependabot.yml` keeps it current.
 - `.github/scripts/` holds the script that writes the code quality comment.
 - `.github/pull_request_template.md` holds the outline for new pull requests.
 - `scripts/` holds the Steam Workshop upload script.
@@ -90,7 +91,7 @@ The code quality workflow runs these checks on every pull request and posts the 
 
 ## Contributing
 
-The repository's leak guard blocks commits and pushes that hold personal or machine-specific data. Set it up once in each clone, as the [hooks README](.githooks/README.md) describes.
+The repository's leak guard blocks commits and pushes that hold personal or machine-specific data. Set it up once in each clone, as the [hooks README](.githooks/README.md) describes. The shared `Leak guard` check in [`HaydenReeve/.github`](https://github.com/HaydenReeve/.github) also reads every pull request, and a leak in its commits, title, or description blocks the merge.
 
 ## Releasing
 
