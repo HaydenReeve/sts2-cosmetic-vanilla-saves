@@ -70,8 +70,8 @@ A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game meth
 - `assets/workshop/` holds the Steam Workshop image, gallery previews, and upload settings.
 - `.config/` holds the local .NET tool manifest.
 - `.githooks/` holds the leak guard's git hooks.
-- `.github/workflows/` holds the code quality, leak guard, release, and Dependabot merge workflows.
-- `.github/actions/` holds the versions of the shared code quality and leak guard checks, and `.github/dependabot.yml` keeps them current.
+- `.github/workflows/` holds the test, code quality, prose quality, leak guard, release, and Dependabot merge workflows.
+- `.github/actions/` holds the versions of the shared checks, and `.github/dependabot.yml` keeps them current.
 - `.github/pull_request_template.md` holds the outline for new pull requests.
 - `scripts/` holds the Steam Workshop upload script.
 - `artifacts/` receives the build output and stays out of git.
@@ -109,7 +109,9 @@ The check uses the rules in `HaydenReeve/.github`. `.editorconfig`, `CosmeticVan
 
 ## Contributing
 
-The repository's leak guard blocks commits and pushes that hold personal or machine-specific data. Set it up once in each clone, as the [hooks README](.githooks/README.md) describes. The shared `Leak guard` check in [`HaydenReeve/.github`](https://github.com/HaydenReeve/.github) also reads every pull request, and a leak in its commits, title, or description blocks the merge.
+The repository's leak guard blocks commits and pushes that hold personal or machine-specific data.
+
+Set it up once in each clone, as the [hooks README](.githooks/README.md) describes. The shared checks in [`HaydenReeve/.github`](https://github.com/HaydenReeve/.github) read every pull request, and a leak, a failing unit test, or new text that breaks the prose rules blocks the merge.
 
 ## Releasing
 

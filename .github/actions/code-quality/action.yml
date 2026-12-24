@@ -4,6 +4,6 @@ description: Runs the shared check on this repository's solution. The version ap
 runs:
   using: composite
   steps:
-    - uses: HaydenReeve/.github/actions/code-quality@v0.3.2
+    - uses: HaydenReeve/.github/actions/code-quality@v0.5.0
       with:
         solution: CosmeticVanillaSaves.sln
