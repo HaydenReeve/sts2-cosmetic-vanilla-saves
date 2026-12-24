@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Lib.Harmony stays at the version that the mod's reference to Harmony asks for. -->
+    <PackageReference Include="Lib.Harmony" Version="[2.4.2]" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="[18.13.0]" />
+    <PackageReference Include="xunit" Version="[2.9.3]" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="[4.0.2]" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- These targets compile the mod without its Build target, which installs it into the game. -->
+    <ProjectReference Include="..\..\src\CosmeticVanillaSaves\CosmeticVanillaSaves.csproj" Targets="CoreBuild;GetTargetPath" />
+    <ProjectReference Include="..\CosmeticVanillaSaves.FakeGame\CosmeticVanillaSaves.FakeGame.csproj" />
+  </ItemGroup>
+</Project>

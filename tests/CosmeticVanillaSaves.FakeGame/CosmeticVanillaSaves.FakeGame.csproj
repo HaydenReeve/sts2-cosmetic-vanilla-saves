@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <!-- The name and version that the mod's reference to the game asks for. -->
+    <AssemblyName>sts2</AssemblyName>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <RootNamespace>MegaCrit.Sts2.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

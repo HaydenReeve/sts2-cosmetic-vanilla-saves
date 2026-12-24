@@ -5,6 +5,8 @@ updates:
     directories:
       - /.github/actions/code-quality
       - /.github/actions/leak-guard
+      - /.github/actions/prose-quality
+      - /.github/actions/unit-tests
     groups:
       shared-checks:
         patterns: ['*']

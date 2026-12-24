@@ -65,17 +65,32 @@ A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game meth
 ## Layout
 
 - `src/CosmeticVanillaSaves/` holds the mod's project, source, and manifest.
+- `tests/` holds the tests and the stand-in for the game that they run against.
 - `assets/readme/` holds the README art.
 - `assets/workshop/` holds the Steam Workshop image, gallery previews, and upload settings.
 - `.config/` holds the local .NET tool manifest.
 - `.githooks/` holds the leak guard's git hooks.
-- `.github/workflows/` holds the code quality, leak guard, release, and Dependabot merge workflows.
-- `.github/actions/` holds the versions of the shared code quality and leak guard checks, and `.github/dependabot.yml` keeps them current.
+- `.github/workflows/` holds the test, code quality, prose quality, leak guard, release, and Dependabot merge workflows.
+- `.github/actions/` holds the versions of the shared checks, and `.github/dependabot.yml` keeps them current.
 - `.github/pull_request_template.md` holds the outline for new pull requests.
 - `scripts/` holds the Steam Workshop upload script.
 - `artifacts/` receives the build output and stays out of git.
 
 Slay the Spire 2 loads the mod from its own `mods/` folder, so the game requires no file at a fixed path in this repository.
+
+## Tests
+
+The tests start the built mod in a small stand-in for the game and check which save profile a player gets.
+
+Run them from the repository root with the .NET 9 SDK, or with a later SDK and the .NET 9 runtime.
+
+```sh
+dotnet test tests/CosmeticVanillaSaves.Tests
+```
+
+The command runs without the game installed. It never copies the mod into your game, even with the game folder set.
+
+The tests can't tell you whether a game update breaks the mod. After an update, follow [Check it works](#check-it-works) in the game.
 
 ## Code quality
 
@@ -94,7 +109,9 @@ The check uses the rules in `HaydenReeve/.github`. `.editorconfig`, `CosmeticVan
 
 ## Contributing
 
-The repository's leak guard blocks commits and pushes that hold personal or machine-specific data. Set it up once in each clone, as the [hooks README](.githooks/README.md) describes. The shared `Leak guard` check in [`HaydenReeve/.github`](https://github.com/HaydenReeve/.github) also reads every pull request, and a leak in its commits, title, or description blocks the merge.
+The repository's leak guard blocks commits and pushes that hold personal or machine-specific data.
+
+Set it up once in each clone, as the [hooks README](.githooks/README.md) describes. The shared checks in [`HaydenReeve/.github`](https://github.com/HaydenReeve/.github) read every pull request, and a leak, a failing unit test, or new text that breaks the prose rules blocks the merge.
 
 ## Releasing
 
