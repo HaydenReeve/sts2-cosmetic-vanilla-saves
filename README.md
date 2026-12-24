@@ -70,7 +70,7 @@ A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game meth
 - `.config/` holds the local .NET tool manifest.
 - `.githooks/` holds the leak guard's git hooks.
 - `.github/workflows/` holds the code quality, leak guard, release, and Dependabot merge workflows.
-- `.github/actions/` holds the version of the shared leak guard check, and `.github/dependabot.yml` keeps it current.
+- `.github/actions/` holds the versions of the shared code quality and leak guard checks, and `.github/dependabot.yml` keeps them current.
 - `.github/pull_request_template.md` holds the outline for new pull requests.
 - `scripts/` holds the Steam Workshop upload script.
 - `artifacts/` receives the build output and stays out of git.
