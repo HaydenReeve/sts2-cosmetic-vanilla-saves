@@ -65,6 +65,7 @@ A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game meth
 ## Layout
 
 - `src/CosmeticVanillaSaves/` holds the mod's project, source, and manifest.
+- `tests/` holds the tests and the stand-in for the game that they run against.
 - `assets/readme/` holds the README art.
 - `assets/workshop/` holds the Steam Workshop image, gallery previews, and upload settings.
 - `.config/` holds the local .NET tool manifest.
@@ -76,6 +77,20 @@ A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game meth
 - `artifacts/` receives the build output and stays out of git.
 
 Slay the Spire 2 loads the mod from its own `mods/` folder, so the game requires no file at a fixed path in this repository.
+
+## Tests
+
+The tests start the built mod in a small stand-in for the game and check which save profile a player gets.
+
+Run them from the repository root with the .NET 9 SDK, or with a later SDK and the .NET 9 runtime.
+
+```sh
+dotnet test tests/CosmeticVanillaSaves.Tests
+```
+
+The command runs without the game installed. It never copies the mod into your game, even with the game folder set.
+
+The tests can't tell you whether a game update breaks the mod. After an update, follow [Check it works](#check-it-works) in the game.
 
 ## Code quality
 
