@@ -2,7 +2,9 @@ using System;
 
 namespace MegaCrit.Sts2.Core.Modding;
 
-/// <summary>Marks the method that the game calls to start a mod.</summary>
+/// <summary>
+///     Marks the method that the game calls to start a mod.
+/// </summary>
 [AttributeUsage(AttributeTargets.Class)]
 public sealed class ModInitializerAttribute(string initializerMethod) : Attribute
 {

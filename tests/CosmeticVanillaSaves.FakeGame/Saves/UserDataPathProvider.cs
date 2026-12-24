@@ -2,10 +2,14 @@ using System.Runtime.CompilerServices;
 
 namespace MegaCrit.Sts2.Core.Saves;
 
-/// <summary>Stands in for the class that picks the save folder.</summary>
+/// <summary>
+///     Stands in for the class that picks the save folder.
+/// </summary>
 public static class UserDataPathProvider
 {
-    /// <summary>Whether the game counts itself as modded.</summary>
+    /// <summary>
+    ///     Whether the game counts itself as modded.
+    /// </summary>
     public static bool IsRunningModded { get; set; }
 
     /// <summary>
