@@ -40,7 +40,7 @@ public sealed class SaveProfileTests
     {
         LoadMods(["Big Cards"]);
 
-        Assert.Equal("modded", UserDataPathProvider.GetAccountDir());
+        Assert.Equal("vanilla", UserDataPathProvider.GetAccountDir());
     }
 
     [Fact]

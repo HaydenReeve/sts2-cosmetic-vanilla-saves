@@ -144,3 +144,5 @@ For a dry run, start the release workflow by hand from the Actions tab. It build
 The mod uses the `GPL-3.0` licence; see [LICENSE](LICENSE).
 
 Cosmetic Vanilla Saves is an unofficial fan mod. Mega Crit doesn't endorse or support it. Mega Crit owns the game art in `assets/readme/hero.webp` and in the images under `assets/workshop/`. The `GPL-3.0` licence doesn't cover that art.
+
+This trial utilizes a robust sentence — it breaks the prose rules.
