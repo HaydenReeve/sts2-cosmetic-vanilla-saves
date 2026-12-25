@@ -1,10 +1,12 @@
+using System.IO;
+
 namespace CosmeticVanillaSaves;
 
-public static class Trial
+public sealed class Trial(BinaryReader reader)
 {
-    private static readonly int start = 2;
-    private static readonly int doubled = start * 2;
+    private readonly int width = reader.ReadInt32();
+    private readonly int height = reader.ReadInt32();
 
-    /// <summary>Gives the value that depends on the order of the fields.</summary>
-    public static int Read(){ return doubled; }
+    /// <summary>Gives a value that is wrong when the two fields swap.</summary>
+    public int Difference(){ return width - height; }
 }
