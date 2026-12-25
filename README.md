@@ -78,7 +78,6 @@ The mod's code and tests sit in separate folders from the art and the upload set
 - `.githooks/` holds the leak guard's git hooks.
 - `.github/workflows/` holds the test, code quality, prose quality, issue prose, leak guard, release, and Dependabot merge workflows.
 - `.github/actions/` holds the versions of the shared checks, and `.github/dependabot.yml` keeps them current.
-- `.github/pull_request_template.md` holds the outline for new pull requests.
 - `scripts/` holds the Steam Workshop upload script.
 - `artifacts/` receives the build output and stays out of git.
 
