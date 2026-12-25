@@ -121,7 +121,7 @@ Set it up once in each clone, as the [hooks README](.githooks/README.md) describ
 
 ## Releasing
 
-A release starts from a version tag, and you upload it to the Steam Workshop from your own PC.
+A version tag starts the release workflow, and you upload the release to the Steam Workshop from your own PC.
 
 1. Set `version` in `src/CosmeticVanillaSaves/CosmeticVanillaSaves.json` to the release version in a pull request, and squash-merge it.
 2. Tag that commit `vX.Y.Z`.
