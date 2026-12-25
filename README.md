@@ -14,10 +14,12 @@ Load one mod that declares `affects_gameplay: true`, and the game uses the `modd
 
 ## Requirements
 
+You need the game to play with the mod, and the .NET SDK to build it.
+
 - Slay the Spire 2, installed for Windows, with mods turned on in the game
 - The .NET 9 SDK or later, to build the mod
 
-The build compiles against the `lamali.StS2.RefLib` reference assemblies from NuGet, so it needs no game install to compile.
+The build compiles against the `lamali.StS2.RefLib` reference assemblies from NuGet, so it doesn't need a game install to compile.
 
 ## Build and install
 
@@ -45,13 +47,13 @@ When no `[CosmeticVanillaSaves]` line appears, check that the game has mods turn
 | Log line | Meaning |
 | --- | --- |
 | `[CosmeticVanillaSaves] Initialized Harmony patch for UserDataPathProvider.GetAccountDir.` | The mod loaded. |
-| `[CosmeticVanillaSaves] All loaded mods have affects_gameplay=false; using vanilla save profile.` | Every loaded mod is cosmetic, so the game uses your vanilla profile. |
-| `[CosmeticVanillaSaves] Gameplay-affecting mods active (<names>); keeping modded save profile.` | The named mods declare `affects_gameplay: true`, so the game keeps the `modded` profile. |
+| `[CosmeticVanillaSaves] All loaded mods have affects_gameplay=false; using vanilla save profile.` | Every loaded mod is cosmetic. The game therefore uses your vanilla profile. |
+| `[CosmeticVanillaSaves] Gameplay-affecting mods active (<names>); keeping modded save profile.` | The named mods declare `affects_gameplay: true`. The game therefore keeps the `modded` profile. |
 | `Profile-scoped data path initialized: user://steam/<steam-id>/profile1` | The game's own line naming the profile folder in use. The number is the active profile slot. |
 
 ## How it works
 
-A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game method that picks the account folder that holds your profiles and saves.
+A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game method that picks the account folder for your profiles and saves.
 
 1. **Wait for mods.** The prefix does nothing until the game's `ModManager` finishes loading mods, and it skips any call that already picks a profile through its `forceModState` argument.
 2. **Read the flags.** The prefix asks `ModManager.GetGameplayRelevantModNameList()` for the loaded mods that declare `affects_gameplay: true`.
@@ -59,10 +61,14 @@ A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game meth
 
 ## Limits
 
+Check these limits before you trust the mod with your vanilla saves.
+
 - The mod trusts each mod's `affects_gameplay` flag. A mod that changes gameplay but declares `false` still runs on your vanilla profile.
 - The mod moves no saves, so progress made in the `modded` profile stays there.
 
 ## Layout
+
+The mod's code and tests sit in separate folders from the art and the upload settings.
 
 - `src/CosmeticVanillaSaves/` holds the mod's project, source, and manifest.
 - `tests/` holds the tests and the stand-in for the game that they run against.
@@ -72,11 +78,10 @@ A Harmony prefix runs before `UserDataPathProvider.GetAccountDir`, the game meth
 - `.githooks/` holds the leak guard's git hooks.
 - `.github/workflows/` holds the test, code quality, prose quality, issue prose, leak guard, release, and Dependabot merge workflows.
 - `.github/actions/` holds the versions of the shared checks, and `.github/dependabot.yml` keeps them current.
-- `.github/pull_request_template.md` holds the outline for new pull requests.
 - `scripts/` holds the Steam Workshop upload script.
 - `artifacts/` receives the build output and stays out of git.
 
-Slay the Spire 2 loads the mod from its own `mods/` folder, so the game requires no file at a fixed path in this repository.
+Slay the Spire 2 loads the mod from its own `mods/` folder. The game therefore doesn't require a file at a fixed path in this repository.
 
 ## Tests
 
@@ -115,17 +120,22 @@ Set it up once in each clone, as the [hooks README](.githooks/README.md) describ
 
 ## Releasing
 
+A version tag starts the release workflow, and you upload the release to the Steam Workshop from your own PC.
+
 1. Set `version` in `src/CosmeticVanillaSaves/CosmeticVanillaSaves.json` to the release version in a pull request, and squash-merge it.
-2. Tag that commit `vX.Y.Z` and push the tag. The release workflow checks the manifest version against the tag, builds the mod, and creates a draft GitHub release with two packages: the mod files and the Steam Workshop upload.
-3. Review the draft's notes. They list the squash-merged pull requests since the previous tag. The Workshop upload already holds the same list as its Steam change note, so an edit to the draft changes only the GitHub release.
-4. Publish the release.
-5. With Steam running, set `STS2_MOD_UPLOADER_DIR` to the folder that holds MegaCrit's `ModUploader.exe`, then upload the release to the Workshop from PowerShell 7.
+2. Tag that commit `vX.Y.Z`.
+3. Push the tag. The release workflow checks the manifest version against the tag, builds the mod, and creates a draft GitHub release with two packages: the mod files and the Steam Workshop upload.
+4. Review the draft's notes. They list the squash-merged pull requests since the previous tag. The Workshop upload already holds the same list as its Steam change note, so an edit to the draft changes only the GitHub release.
+5. Publish the release.
+6. With Steam running, set `STS2_MOD_UPLOADER_DIR` to the folder that holds MegaCrit's `ModUploader.exe`, then upload the release to the Workshop from PowerShell 7.
 
 ```powershell
 ./scripts/Publish-Workshop.ps1 -Tag vX.Y.Z
 ```
 
-The script refuses to upload without a Workshop item ID, taken from the package or from `assets/workshop/mod_id.txt`, so a release can't create a second Workshop item. The first release creates the item. Run the script with `-FirstUpload`, which uploads the item as private and writes its ID to `assets/workshop/mod_id.txt`, and commit that file before the next release. Make the item public on its Steam page. Later uploads leave its visibility as you set it.
+The script refuses to upload without a Workshop item ID, taken from the package or from `assets/workshop/mod_id.txt`, so a release can't create a second Workshop item.
+
+The first release creates the item. Run the script with `-FirstUpload`, which uploads the item as private and writes its ID to `assets/workshop/mod_id.txt`, and commit that file before the next release. Make the item public on its Steam page. Later uploads leave its visibility as you set it.
 
 For a dry run, start the release workflow by hand from the Actions tab. It builds both packages and attaches them to the workflow run. It leaves tags and releases alone.
 

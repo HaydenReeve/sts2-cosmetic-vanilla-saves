@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Saves;
 namespace CosmeticVanillaSaves;
 
 /// <summary>
-///     Initializes Harmony patches that keep cosmetic-only mod sessions on the vanilla save profile.
+///     Initialises Harmony patches that keep cosmetic-only mod sessions on the vanilla save profile.
 /// </summary>
 [ModInitializer(nameof(Initialize))]
 public static class ModEntry
@@ -17,7 +17,7 @@ public static class ModEntry
     private static bool loggedDecision;
 
     /// <summary>
-    ///     Registers Harmony patches during Slay the Spire 2 mod initialization.
+    ///     Registers Harmony patches during Slay the Spire 2 mod initialisation.
     /// </summary>
     public static void Initialize()
     {
