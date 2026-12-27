@@ -85,7 +85,7 @@ Slay the Spire 2 loads the mod from its own `mods/` folder. The game therefore d
 
 ## Tests
 
-The tests start the built mod in a small stand-in for the game and check which save profile a player gets.
+The tests start the built mod in a small stand-in for the game and check which save profile a player gets. One more test checks the mod against the first three of Mega Crit's [Workshop rules](https://megacrit.com/sts2-mod-rules/).
 
 Run them from the repository root with the .NET 9 SDK, or with a later SDK and the .NET 9 runtime.
 
