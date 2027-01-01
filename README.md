@@ -75,7 +75,6 @@ The mod's code and tests sit in separate folders from the art and the upload set
 - `assets/readme/` holds the README art.
 - `assets/workshop/` holds the Steam Workshop image, gallery previews, and upload settings.
 - `.config/` holds the local .NET tool manifest.
-- `.githooks/` holds the leak guard's git hooks.
 - `.github/workflows/` holds the test, code quality, prose quality, issue prose, leak guard, release, and Dependabot merge workflows.
 - `.github/actions/` holds the versions of the shared checks, and `.github/dependabot.yml` keeps them current.
 - `scripts/` holds the Steam Workshop upload script.
@@ -116,7 +115,7 @@ The check uses the rules in `HaydenReeve/.github`. `.editorconfig`, `CosmeticVan
 
 The repository's leak guard blocks commits and pushes that hold personal or machine-specific data.
 
-Set it up once in each clone, as the [hooks README](.githooks/README.md) describes. The shared checks in [`HaydenReeve/.github`](https://github.com/HaydenReeve/.github) read every pull request, and a leak, a failing unit test, or new text that breaks the prose rules blocks the merge.
+Set it up once in each clone, as the [hooks README](https://github.com/HaydenReeve/.github/blob/main/.githooks/README.md#setup) describes. The shared checks in [`HaydenReeve/.github`](https://github.com/HaydenReeve/.github) read every pull request, and a leak, a failing unit test, or new text that breaks the prose rules blocks the merge.
 
 ## Releasing
 
